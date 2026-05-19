@@ -8,7 +8,7 @@ The project also includes a browser-based interactive interface built with Gradi
 
 ## Demo
 
-[![Watch the Demo](https://img.shields.io/badge/Watch-Demo-blue?style=for-the-badge)](https://github.com/Ape12b/k8s_az_classifier/blob/main/demo.mp4)
+[![Watch the Demo]](https://github.com/Ape12b/k8s_az_classifier/blob/main/demo-preview.gif)
 
 ---
 
