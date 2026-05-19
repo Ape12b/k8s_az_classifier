@@ -8,7 +8,7 @@ The project also includes a browser-based interactive interface built with Gradi
 
 ## Demo
 
-[![Watch the Demo]](https://github.com/Ape12b/k8s_az_classifier/blob/main/demo-preview.gif)
+[![Watch the Demo](https://github.com/Ape12b/k8s_az_classifier/blob/main/demo-preview.gif)](https://github.com/Ape12b/k8s_az_classifier/blob/main/demo.mp4)
 
 ---
 
