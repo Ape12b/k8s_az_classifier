@@ -1,4 +1,4 @@
-# Titanic Survival Prediction MLOps Project
+# TitanOps: End-to-End MLOps Deployment with Kubernetes, Azure Arc, and GitOps
 
 ## Project Overview
 
