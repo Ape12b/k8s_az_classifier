@@ -6,6 +6,8 @@ This project deploys a Titanic Survival Prediction API using a GitOps workflow m
 
 The project also includes a browser-based interactive interface built with Gradio, allowing users to interact with the machine learning model through a web UI.
 
+[![Watch the video](https://raw.githubusercontent.com/yourusername/yourrepository/main/assets](https://github.com/Ape12b/k8s_az_classifier/edit/main/demo.mp4)
+
 ---
 
 # Architecture
