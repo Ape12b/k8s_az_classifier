@@ -3,6 +3,7 @@ import pandas as pd
 import joblib
 import numpy as np
 import gradio as gr
+from prediction_schema import PassengerInput
 
 app = FastAPI()
 
@@ -24,8 +25,8 @@ def root():
     return {"message": "Titanic survival API is running. Visit /gui for the web interface."}
 
 @app.post("/predict")
-def predict(passenger_data: dict):
-    df = pd.DataFrame([passenger_data])
+def predict(passenger_data: PassengerInput):
+    df = pd.DataFrame([passenger_data.model_dump()])
 
     # Defaults and Preprocessing (keeping your existing logic)
     for col, val in [("Pclass", 3), ("Embarked", "S"), ("Age", np.nan), ("Fare", FARE_MEDIAN), ("SibSp", 0), ("Parch", 0), ("Cabin", None)]:
@@ -62,7 +63,10 @@ def gradio_predict(name, sex, age, pclass, fare, sibsp, parch, embarked, cabin):
         "Fare": fare, "SibSp": sibsp, "Parch": parch,
         "Embarked": embarked, "Cabin": cabin
     }
-    result = predict(payload)
+    try:
+        result = predict(PassengerInput.model_validate(payload))
+    except ValueError:
+        return "Please enter valid passenger details (age 0–100, fare 0–600, nonnegative integer family counts)."
     return "Survived" if result["survived"] == 1 else "Perished"
 
 # 3. BUILD THE WEB UI
