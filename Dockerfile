@@ -1,4 +1,4 @@
-# Using Python 3.10 to better support newer scikit-learn 1.8.0 features
+# Python 3.11 runtime for the saved artifacts
 FROM python:3.11-slim
 
 # Set the working directory
@@ -18,7 +18,7 @@ RUN pip install --no-cache-dir --upgrade pip && \
 
 # Copy application and model artifacts
 # Note: Ensure these .pkl files were exported using scikit-learn 1.8.0
-COPY main.py .
+COPY main.py prediction_schema.py ./
 COPY preprocessor.pkl .
 COPY final_stack_f.pkl .
 COPY final_stack_m.pkl .
