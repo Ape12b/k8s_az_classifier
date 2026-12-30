@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-This project deploys a Titanic Survival Prediction API using a GitOps workflow managed by Azure Arc and FluxCD. The application is containerized with Docker, served through FastAPI, and deployed to Kubernetes as a microservice exposed through both a local Kubernetes LoadBalancer and a public Cloudflare Tunnel.
+This historical portfolio project demonstrates deployment of a Titanic Survival Prediction API using a GitOps workflow managed by Azure Arc and FluxCD. The application is containerized with Docker, served through FastAPI, and deployed to Kubernetes as a microservice exposed through both a local Kubernetes LoadBalancer and a public Cloudflare Tunnel.
 
 The project also includes a browser-based interactive interface built with Gradio, allowing users to interact with the machine learning model through a web UI.
 
@@ -89,7 +89,7 @@ ingress:
   - service: http_status:404
 ```
 
-## Create DNS Route
+## Create DNS Route (optional; only for an authorized domain and cluster)
 
 ```bash
 cloudflared tunnel route dns titanic-api api.apratim-projects.com
@@ -162,8 +162,8 @@ The interface provides:
 
 | Action | Command |
 |---|---|
-| Build Docker Image | `docker build -t abajpai8/titanic-predictor:v3 .` |
-| Push Docker Image | `docker push abajpai8/titanic-predictor:v3` |
+| Build Docker Image | `docker build -t titanic-predictor:local .` |
+| Push Docker Image | `docker push <authorized-registry>/titanic-predictor:<tag>` |
 | Force Flux Sync | `sudo kubectl annotate kustomization titanic-app-config-titanic -n flux-system reconcile.fluxcd.io/requestedAt=$(date +%s) --overwrite` |
 
 ---
@@ -192,4 +192,17 @@ This project demonstrates:
 - Public HTTPS deployment
 - Containerized machine learning serving
 
-The result is a production-style hybrid-cloud MLOps deployment accessible through both APIs and web interfaces.
+The result demonstrates hybrid-cloud MLOps patterns in the recorded demo. The live endpoints and current cluster state were not checked as part of this source review. The Titanic dataset is a learning example, not a real-world safety or risk decision tool.
+
+
+## Offline input checks and local smoke test
+
+This branch validates the request shape before preprocessing. Run `python -m unittest discover -s tests -q` to test the schema without loading model artifacts. For a separate local smoke test, build the image and bind it to loopback only:
+
+```bash
+docker build -t titanic-predictor:local .
+docker run --rm -p 127.0.0.1:8080:80 titanic-predictor:local
+curl http://127.0.0.1:8080/
+```
+
+Use the sample request with `http://127.0.0.1:8080/predict`. The trained preprocessor expects historical age/fare bins and sex-specific models; unsupported inputs are rejected rather than silently selecting a model. Only load trusted pickle artifacts. Before a public deployment, configure authentication, rate limits and health/readiness probes; do not trigger Flux or Azure reconciliation from this review branch.
